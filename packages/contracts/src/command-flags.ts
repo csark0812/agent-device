@@ -25,10 +25,11 @@ export type MaestroRuntimeFlags = {
   screenshotCaptureBackend?: 'runner';
 };
 
-export type CommandFlags = Omit<CliFlags, DaemonExcludedCliFlag> & {
+export type CommandFlags = Omit<CliFlags, DaemonExcludedCliFlag | 'launchEnvironmentEntries'> & {
   batchSteps?: DaemonBatchStep[];
   clearAppState?: boolean;
   launchArgs?: string[];
+  launchEnvironment?: Readonly<Record<string, string>>;
   kind?: string;
   maestro?: MaestroRuntimeFlags;
   snapshotIncludeHiddenContentHints?: boolean;

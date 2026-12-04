@@ -23,6 +23,7 @@ type IosSettingsWorld = {
   appleTool: { calls: FlatToolCall[] };
   runnerTranscript: ProviderScenarioTranscript;
   inventoryRequests: DeviceInventoryRequest[];
+  launchEnvironments: Array<Readonly<Record<string, string>>>;
   appPath: string;
   close: () => Promise<void>;
 };
@@ -210,6 +211,7 @@ export async function createIosSettingsWorld(): Promise<IosSettingsWorld> {
       return result;
     },
   };
+  const launchEnvironments: Array<Readonly<Record<string, string>>> = [];
   const appleTool = createRecordingAppleToolProvider({
     plist: {
       readJson: async (plistPath) => {
@@ -223,7 +225,8 @@ export async function createIosSettingsWorld(): Promise<IosSettingsWorld> {
         return null;
       },
     },
-    simctl: async (args) => {
+    simctl: async (args, options) => {
+      recordLaunchEnvironment(args, options, launchEnvironments);
       if (args.join(' ') === 'pbpaste sim-1') {
         return { stdout: `${clipboardText}\n`, stderr: '', exitCode: 0 };
       }
@@ -261,6 +264,7 @@ export async function createIosSettingsWorld(): Promise<IosSettingsWorld> {
     appleTool,
     runnerTranscript,
     inventoryRequests,
+    launchEnvironments,
     appPath,
     close: async () => {
       if (closed) return;
@@ -269,6 +273,15 @@ export async function createIosSettingsWorld(): Promise<IosSettingsWorld> {
       await daemon.close();
     },
   };
+}
+
+function recordLaunchEnvironment(
+  args: readonly string[],
+  options: Readonly<{ envOverrides?: NodeJS.ProcessEnv }> | undefined,
+  launchEnvironments: Array<Readonly<Record<string, string>>>,
+): void {
+  if (args[0] !== 'launch' || !options?.envOverrides) return;
+  launchEnvironments.push({ ...options.envOverrides } as Record<string, string>);
 }
 
 type IosPhysicalReinstallWorld = {

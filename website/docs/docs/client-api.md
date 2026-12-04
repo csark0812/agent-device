@@ -91,6 +91,8 @@ When the daemon can name the attached host device, `client.apps.open()` answers 
 For direct app launches on local or Limrun iOS simulators, `client.apps.open({ app, platform: 'ios', launchConsole: './artifacts/app.console.log' })` captures launch-time
 stdout/stderr. The option mirrors `open --launch-console` and is not valid for URL opens, other provider-owned simulators, or non-simulator targets.
 
+`client.apps.open({ app, platform: 'ios', launchEnvironment: { _XCAppClipURL: clipUrl } })` sets child-process environment for an iOS Simulator app launch. Keys omit the `SIMCTL_CHILD_` transport prefix. Values are treated as sensitive and are not included in ordinary diagnostics or traces. The option is rejected on physical devices, macOS, non-Apple platforms, and provider-owned simulators.
+
 `client.sessions.stateDir()` mirrors `session state-dir` and returns the resolved daemon state directory without starting
 or contacting the daemon. Pass `{ stateDir }` to resolve an explicit override the same way the CLI resolves `--state-dir`.
 

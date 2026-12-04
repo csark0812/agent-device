@@ -40,7 +40,8 @@ test('search keywords add only words the tool name and description lack', () => 
 // 22.5 KiB: main's drift through #4513/#4581/#4586 left the old 22 KiB line with 30 bytes of
 // headroom, and #4293's review requires both HarmonyOS open-failure reasons on the --foreground
 // input description, which no compression could fit under it.
-const ALWAYS_LOADED_BUDGET_BYTES = 22.5 * 1024;
+// expo-targets fork: +0.5 KiB for the open tool's launchEnvironment field (upstream PR 3000).
+const ALWAYS_LOADED_BUDGET_BYTES = 23 * 1024;
 
 test('the always-loaded tools stay within their byte budget', () => {
   const bytes = Buffer.byteLength(

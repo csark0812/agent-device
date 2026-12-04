@@ -22,6 +22,7 @@ export function applicationLifecycleExecutionFromRequest(
     activity: req.flags?.activity,
     launchConsole: req.flags?.launchConsole,
     launchArgs: req.flags?.launchArgs,
+    launchEnvironment: req.flags?.launchEnvironment,
     clearAppState: req.flags?.clearAppState,
     foreground: req.flags?.foreground === true,
     iosXctestrunFile: req.flags?.iosXctestrunFile,

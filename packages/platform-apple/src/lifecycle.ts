@@ -332,6 +332,7 @@ async function openLaunchUrl(
     clearAppState: undefined,
     launchConsole: undefined,
     launchArgs: undefined,
+    launchEnvironment: undefined,
   };
   await invokeApplicationOpen({
     device: binding.device,
@@ -631,7 +632,8 @@ function isDirectAppLaunch(input: OpenApplicationInput): boolean {
   return (
     input.execution.clearAppState === true ||
     Boolean(input.execution.launchConsole?.trim()) ||
-    Boolean(input.execution.launchArgs?.length)
+    Boolean(input.execution.launchArgs?.length) ||
+    input.execution.launchEnvironment !== undefined
   );
 }
 
