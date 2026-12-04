@@ -35,6 +35,8 @@ import type {
   CaptureScreenshotResult,
   CaptureSnapshotOptions,
   CaptureSnapshotResult,
+  InspectPointOptions,
+  PointInspectionResult,
   ClickOptions,
   ClipboardCommandOptions,
   CloudArtifactsOptions,
@@ -207,6 +209,7 @@ export type AgentDeviceClient = {
   };
   capture: {
     snapshot: (options?: CaptureSnapshotOptions) => Promise<CaptureSnapshotResult>;
+    inspectPoint: (options: InspectPointOptions) => Promise<PointInspectionResult>;
     screenshot: (options?: CaptureScreenshotOptions) => Promise<CaptureScreenshotResult>;
     diff: (options: CaptureDiffOptions) => Promise<CommandResult<'diff'>>;
     audit: (options?: CaptureAuditOptions) => Promise<CommandResult<'audit'>>;

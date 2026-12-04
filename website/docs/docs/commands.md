@@ -845,6 +845,25 @@ Exact behavior: `agent-device help snapshot`.
 
 <!-- /generated -->
 
+<!-- generated:command inspect-point -->
+
+Inspect elements at a screen coordinate.
+
+```bash
+agent-device inspect-point [--x <number>] [--y <number>]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--x <number>` | Inspect-point: horizontal screen coordinate |
+| `--y <number>` | Inspect-point: vertical screen coordinate |
+
+Supported targets: [Native accessibility read at a screen point](/docs/capabilities#inspect-and-verify-the-ui).
+
+Exact behavior: `agent-device help inspect-point`.
+
+<!-- /generated -->
+
 <!-- generated:command get -->
 
 Read element text or attributes.

@@ -451,6 +451,7 @@ export const SUITE_EXCLUSIONS: Record<Platform, Partial<Record<PublicCommand, st
     [C.shake]:
       'What a shake does is app-defined, and the fixture handles none, so there is no outcome to wait on.',
     [C.lockScreen]: 'A locked screen covers the fixture for every step after it.',
+    [C['inspect-point']]: 'expo-targets fork command; not part of the upstream perf baseline.',
   },
   android: {
     ...COMPOSITE_RUNNERS,
@@ -476,6 +477,7 @@ export const SUITE_EXCLUSIONS: Record<Platform, Partial<Record<PublicCommand, st
     [C.tvRemote]: 'Android TV only.',
     [C.fold]: 'Foldable emulators only; the suite emulator is a pixel_7 with one display.',
     [C.lockScreen]: 'A locked screen covers the fixture for every step after it.',
+    [C['inspect-point']]: 'The Android runtime refuses inspect-point; it is iOS Simulator only.',
   },
 };
 

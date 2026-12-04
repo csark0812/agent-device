@@ -28,6 +28,7 @@ A provider column answers for that provider in its default configuration. Provid
 | --- | --- | --- | --- | --- | --- | --- |
 | [Accessibility snapshot, snapshot diff, and audit](/docs/snapshots) | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Refs, selectors, element lookup, and attribute reads](/docs/selectors) | Yes | Yes | Yes | Yes | Yes | Yes |
+| [Native accessibility read at a screen point](/docs/commands#snapshot-and-inspect) | Yes | No | No | No | No | No |
 | [Screenshots](/docs/commands#media-and-logs) | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Wait for text, selectors, and timeouts](/docs/commands#wait-and-alerts) | Yes | Yes | Yes | Yes | Yes | Yes |
 
@@ -37,6 +38,7 @@ A provider column answers for that provider in its default configuration. Provid
 | --- | --- | --- | --- | --- | --- |
 | [Accessibility snapshot, snapshot diff, and audit](/docs/snapshots) | Yes | Yes | Yes | Yes | No |
 | [Refs, selectors, element lookup, and attribute reads](/docs/selectors) | Yes | Yes | Yes | Yes | No |
+| [Native accessibility read at a screen point](/docs/commands#snapshot-and-inspect) | No | No | No | No | No |
 | [Screenshots](/docs/commands#media-and-logs) | Yes | Yes | Yes | Yes | No |
 | [Wait for text, selectors, and timeouts](/docs/commands#wait-and-alerts) | Yes | Yes | Yes | Yes | No |
 
@@ -46,6 +48,7 @@ A provider column answers for that provider in its default configuration. Provid
 | --- | --- | --- | --- | --- |
 | [Accessibility snapshot, snapshot diff, and audit](/docs/snapshots) | Yes | Yes | Yes | Yes |
 | [Refs, selectors, element lookup, and attribute reads](/docs/selectors) | Yes | Yes | Yes | Yes |
+| [Native accessibility read at a screen point](/docs/commands#snapshot-and-inspect) | No | No | No | No |
 | [Screenshots](/docs/commands#media-and-logs) | Yes | Yes | Yes | Yes |
 | [Wait for text, selectors, and timeouts](/docs/commands#wait-and-alerts) | Yes | Yes | Yes | Yes |
 
@@ -55,12 +58,14 @@ A provider column answers for that provider in its default configuration. Provid
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Accessibility snapshot, snapshot diff, and audit](/docs/snapshots) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Refs, selectors, element lookup, and attribute reads](/docs/selectors) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| [Native accessibility read at a screen point](/docs/commands#snapshot-and-inspect) | No | No | No | No | No | No | No | No |
 | [Screenshots](/docs/commands#media-and-logs) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Wait for text, selectors, and timeouts](/docs/commands#wait-and-alerts) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
 What a **Yes** does not claim:
 
 - **Accessibility snapshot, snapshot diff, and audit**: A capture returns a tree only when the app or desktop exposes an accessibility tree.
+- **Native accessibility read at a screen point**: iOS Simulator only (expo-targets fork).
 
 ## Interact with the app
 

@@ -94,6 +94,14 @@ export const MATRIX_SECTIONS: readonly MatrixSection[] = [
         advertises: ['captureSnapshot', 'focusPoint'],
       },
       {
+        id: 'inspect-point',
+        label: 'Native accessibility read at a screen point',
+        commands: ['inspect-point'],
+        link: docs('commands', 'snapshot-and-inspect'),
+        advertises: ['inspectPoint'],
+        note: 'iOS Simulator only (expo-targets fork).',
+      },
+      {
         id: 'screenshot',
         label: 'Screenshots',
         commands: ['screenshot'],

@@ -23,6 +23,7 @@ import { makeSessionStore } from './store-factory.ts';
 import { resolveBoundBackRuntime } from '../../execution/back-runtime.ts';
 import { resolveBoundFocusRuntime } from '../../execution/focus-runtime.ts';
 import { resolveBoundFoldRuntime } from '../../execution/fold-runtime.ts';
+import { resolveBoundInspectPointRuntime } from '../../execution/inspect-point-runtime.ts';
 import { resolveBoundGestureRuntime } from '../../core/gesture-runtime.ts';
 import { resolveBoundOrientationRuntime } from '../../execution/orientation-runtime.ts';
 import type { ResolvedGenericExecution } from '../../core/generic-leaf-execution.ts';
@@ -168,6 +169,16 @@ export const conformedRuntimeBindings = {
   focus: {
     resolve: async (device, bindings) =>
       refusable(await resolveBoundFocusRuntime({ device, positionals: ['40', '90'], ...bindings })),
+  },
+  'inspect-point': {
+    resolve: async (device, bindings) =>
+      refusable(
+        await resolveBoundInspectPointRuntime({
+          device,
+          positionals: ['40', '90'],
+          ...bindings,
+        }),
+      ),
   },
   viewport: {
     resolve: async (device, bindings) =>

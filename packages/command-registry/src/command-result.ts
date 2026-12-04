@@ -3,6 +3,7 @@ import type {
   DiffSnapshotCommandResult,
   ViewportCommandResult,
 } from '@agent-device/contracts/capture';
+import type { PointInspectionResult } from '@agent-device/contracts/client';
 import type { PrepareCommandResult, PushCommandResult } from '@agent-device/contracts/command';
 import type {
   AppStateCommandResult,
@@ -80,6 +81,7 @@ export interface CommandResultMap {
   'hardware-button': HardwareButtonCommandResult;
   home: HomeCommandResult;
   hover: HoverCommandResponseData;
+  'inspect-point': PointInspectionResult;
   keyboard: KeyboardCommandResult;
   'lock-screen': LockScreenCommandResult;
   longpress: LongPressCommandResponseData;

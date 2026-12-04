@@ -1078,6 +1078,7 @@ function createStubClient(params: {
         })),
       diff: unexpectedCommandCall,
       audit: unexpectedCommandCall,
+      inspectPoint: unexpectedCommandCall,
     },
     interactions: createThrowingMethodGroup<AgentDeviceClient['interactions']>(),
     replay: createThrowingMethodGroup<AgentDeviceClient['replay']>(),

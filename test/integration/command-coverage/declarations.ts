@@ -1618,6 +1618,37 @@ const COMMAND_COVERAGE_DECLARATIONS = {
       'Source installation runs through the app-deployment family the Linux runtime declares unavailable (unsupported-platform-leaf): the desktop has no materialized-app install route to source from, so the command refuses at admission and no lane will observe a Linux source install.',
     ),
   },
+  [C['inspect-point']]: {
+    androidEmulator: androidEmulator.contract(
+      ANDROID_HOVER_RUNTIME_CONTRACT_EVIDENCE,
+      'the Android runtime reports point inspection unavailable instead of dispatching an unsupported command',
+    ),
+    iosSimulator: iosSimulator.contract(
+      'packages/platform-apple/src/__tests__/interactor-runner-provider.test.ts',
+      'inspectPoint returns valid runner descriptors in their reported order',
+      'the Apple interactor preserves valid ordered point-inspection descriptors returned by the runner',
+    ),
+    macos: macos.contract(
+      'packages/platform-apple/src/runtime.test.ts',
+      'classifies the %s leaf explicitly',
+      'the Apple runtime refuses point inspection outside iOS Simulator',
+    ),
+    tvos: tvos.contract(
+      'packages/platform-apple/src/runtime.test.ts',
+      'classifies the %s leaf explicitly',
+      'the Apple runtime refuses point inspection outside iOS Simulator',
+    ),
+    web: web.contract(
+      'packages/platform-web/src/runtime.test.ts',
+      'preserves a narrow web provider dump including empty successful entries',
+      'the web runtime reports point inspection unavailable',
+    ),
+    linux: linux.contract(
+      'packages/platform-linux/src/runtime.test.ts',
+      'classifies the Linux $name lifecycle denominator against the legacy dispatch cell',
+      'the Linux runtime reports point inspection unavailable',
+    ),
+  },
 } satisfies Record<PublicCommand, CommandCoverageDeclaration>;
 
 /**

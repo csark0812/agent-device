@@ -180,6 +180,7 @@ export function revylFacts(device: DeviceInfo): RuntimeFacts<PlatformRuntimeOper
       ...viewportRuntimeOperationFacts({ setViewport: viewportUnavailable }),
       ...revylInteractionOperationFacts(),
       ...elementTextRuntimeOperationFacts({ readTextAtPoint: elementTextUnavailable }),
+      inspectPoint: elementTextUnavailable,
       ...revylNavigationOperationFacts(device),
       ...revylUnsupportedOperationFacts(),
       ...revylSettingsOperationFacts(device),

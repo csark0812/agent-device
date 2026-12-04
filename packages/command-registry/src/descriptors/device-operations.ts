@@ -39,6 +39,7 @@ import {
   hardwareButtonRuntimePlanUses,
   homeRuntimeUse,
   hoverRuntimeUses,
+  inspectPointRuntimeUse,
   lockScreenRuntimePlanUses,
   longPressRuntimeUses,
   orientationRuntimePlanUses,
@@ -529,6 +530,27 @@ export const DEVICE_OPERATION_COMMAND_DESCRIPTORS = {
       ...GENERIC_MUTATING_COMMAND_TRAITS,
       daemon: { ...GENERIC_MUTATING_COMMAND_TRAITS.daemon, appLease: 'allowed' },
       platformExecution: { kind: 'device-runtime', uses: [focusRuntimeUse] },
+    },
+    {
+      // expo-targets fork (upstream #2999): native accessibility read under one coordinate.
+      name: 'inspect-point',
+      deviceClaimPolicy: 'require-owner',
+      ...(ownerFilesEnabled
+        ? {
+            ownerFiles: [
+              'packages/command-surface/src/capture/index.ts',
+              'packages/daemon/src/execution/inspect-point-runtime.ts',
+            ] as const,
+          }
+        : {}),
+      catalog: { group: 'public' },
+      frameworkTier: 'extended',
+      recordsSessionAction: false,
+      daemon: { route: 'generic', refFrameEffect: 'preserve', appLease: 'allowed' },
+      timeoutPolicy: PRESERVE_DAEMON_TIMEOUT_POLICY,
+      batchable: true,
+      compositeResource: 'none',
+      platformExecution: { kind: 'device-runtime', uses: [inspectPointRuntimeUse] },
     },
     {
       name: 'screenshot',

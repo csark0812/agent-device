@@ -12,6 +12,8 @@ import type { ScrollDirection } from '@agent-device/contracts/scroll-gesture';
 import type { ScrollReleaseBehavior } from '@agent-device/contracts/scroll-command';
 
 export type RunnerCommand = {
+  // expo-targets fork (upstream #2999): `readText` answers every element under the point.
+  inspectPoint?: boolean;
   coordinateTapTextInputEvidence?: CoordinateTapTextInputEvidence;
   command:
     | 'tap'

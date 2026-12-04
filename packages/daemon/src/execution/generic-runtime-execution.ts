@@ -56,6 +56,16 @@ export async function resolveGenericRuntimeExecution(
     });
   }
   switch (params.req.command) {
+    case 'inspect-point': {
+      const { resolveBoundInspectPointRuntime } = await import('./inspect-point-runtime.ts');
+      return await resolveBoundInspectPointRuntime({
+        device: params.session.device,
+        positionals: params.req.positionals ?? [],
+        inspectFacts: params.inspectFacts,
+        platformServices: params.platformServices,
+        bindDevice: params.bindDevice,
+      });
+    }
     case 'screenshot': {
       // This branch alone owns an in-process command surface and the interaction implementations
       // beneath it, so its module is deferred out of the daemon's startup closure.

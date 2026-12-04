@@ -30,6 +30,11 @@ import {
 } from '@agent-device/contracts/application-lifecycle-runtime';
 import { bindElementTextRuntime } from '@agent-device/contracts/element-text-runtime';
 import { bindLocalFocusInteractor } from '@agent-device/contracts/focus-runtime';
+import {
+  bindPointInspectionRuntime,
+  pointInspectionRuntimeOperationFacts,
+  type PointInspectionRuntimeOperations,
+} from '@agent-device/contracts/point-inspection-runtime';
 import { bindLocalGestureInteractor } from '@agent-device/contracts/gesture-runtime';
 import { bindLocalScrollInteractor } from '@agent-device/contracts/scroll-runtime';
 import {
@@ -40,7 +45,12 @@ import { type SelectorObservationRuntimeOperations } from '@agent-device/contrac
 import { bindLocalTypeTextInteractor } from '@agent-device/contracts/type-text-runtime';
 import { bindLocalTouchInteractor } from '@agent-device/contracts/touch-runtime';
 import { viewportRuntimeOperationFacts } from '@agent-device/contracts/viewport-runtime';
-import { isIosFamily, isMacOs, type DeviceInfo } from '@agent-device/kernel/device';
+import {
+  isIosFamily,
+  isMacOs,
+  resolveDeviceAppleOs,
+  type DeviceInfo,
+} from '@agent-device/kernel/device';
 import { audioProbeRuntimeOperationFacts } from '@agent-device/contracts/audio-probe-runtime';
 import { perfRuntimeOperationFacts } from '@agent-device/contracts/perf-runtime';
 import { createHostAudioProbeCaptureOperations } from '@agent-device/capture-kit';
@@ -219,6 +229,7 @@ export function createApplePlatformRuntime(host: PlatformRuntimeHost): PlatformR
         ...appleRunnerInteractionFacts(device),
         ...screenshotRuntimeOperationFacts({ capture: appleScreenshotFact(device) }),
         ...viewportRuntimeOperationFacts({ setViewport: viewportUnavailable }),
+        ...pointInspectionRuntimeOperationFacts({ inspectPoint: applePointInspectionFact(device) }),
         ...appleFoldableFacts(device),
         sendTelephonyEvent: telephonyUnavailable,
         ...audioProbeRuntimeOperationFacts({
@@ -272,10 +283,20 @@ export function createApplePlatformRuntime(host: PlatformRuntimeHost): PlatformR
           },
         }),
       );
+      const pointInspectionOperations: Partial<PointInspectionRuntimeOperations> = whenAdmitted(
+        facts.operations.inspectPoint,
+        () =>
+          bindPointInspectionRuntime({
+            device: request.device,
+            signal: request.scope.signal,
+            resolveInteractor: host.localInteractors.resolve,
+          }),
+      );
       const operations: DeviceBinding<PlatformRuntimeOperations>['operations'] = {
         ...nativeAuditOperations,
         ...appStateOperations,
         ...selectorQueryOperations,
+        ...pointInspectionOperations,
         ...logs.operations,
         ...createAppleAppDeploymentOperations({
           host,
@@ -464,6 +485,16 @@ function applePerfFacts(device: DeviceInfo): Readonly<{
     nativeCapture: fact,
     profileReport: fact,
   };
+}
+
+/**
+ * Native point inspection (expo-targets fork, upstream #2999) rides the XCUITest runner's
+ * `readText` with `inspectPoint`, verified only on iPhone simulators.
+ */
+function applePointInspectionFact(device: DeviceInfo): RuntimeOperationFact {
+  return resolveDeviceAppleOs(device) === 'ios' && device.kind === 'simulator'
+    ? available
+    : unavailable;
 }
 
 /**

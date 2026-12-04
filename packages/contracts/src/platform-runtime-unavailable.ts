@@ -226,6 +226,7 @@ export function createUnavailablePlatformRuntimeFacts(
       fillRef: frozen.touch,
       tapElementSelector: frozen.touch,
       readTextAtPoint: frozen.elementText,
+      inspectPoint: frozen.elementText,
       back: frozen.back,
       setOrientation: frozen.orientation,
       unlockOrientation: frozen.orientation,

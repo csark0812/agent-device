@@ -16,6 +16,7 @@ import type {
 import type { ScriptDeliveryFailure } from '@agent-device/kernel/contracts';
 import type { ScreenshotResultData } from './snapshot-types.ts';
 import type { PostGestureOutcome } from './snapshot-model.ts';
+import type { PointInspectionElement } from './interactor-types.ts';
 import type {
   AgentDeviceIdentifiers,
   AgentDeviceRequestOverrides,
@@ -153,6 +154,22 @@ export type CaptureScreenshotResult = ScreenshotResultData & {
   scriptDeliveryFailure?: ScriptDeliveryFailure;
   identifiers: AgentDeviceIdentifiers;
 };
+
+export type InspectPointOptions = DeviceCommandBaseOptions & {
+  point: Readonly<{ x: number; y: number }>;
+};
+
+export type PointInspectionResult =
+  | Readonly<{
+      status: 'inspected';
+      point: Readonly<{ x: number; y: number }>;
+      elements: readonly [PointInspectionElement, ...PointInspectionElement[]];
+    }>
+  | Readonly<{
+      status: 'no-element-at-point';
+      point: Readonly<{ x: number; y: number }>;
+      elements: readonly [];
+    }>;
 
 export type CaptureDiffOptions = DeviceCommandBaseOptions &
   Pick<CaptureSnapshotOptions, 'interactiveOnly' | 'depth' | 'scope' | 'raw'> & {

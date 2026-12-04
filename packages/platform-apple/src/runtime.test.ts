@@ -28,6 +28,18 @@ const presentIosAcquisition: SnapshotRuntimeHost['presentIosAcquisition'] = asyn
   nodes: [],
 });
 
+function expectPointInspectionBinding(
+  binding: DeviceBinding<PlatformRuntimeOperations>,
+  available: boolean,
+): void {
+  expect(binding.facts.operations.inspectPoint.available).toBe(available);
+  if (available) {
+    expect(binding.operations.inspectPoint).toBeTypeOf('function');
+  } else {
+    expect(binding.operations.inspectPoint).toBeUndefined();
+  }
+}
+
 function appleDevice(overrides: Partial<DeviceInfo> = {}): DeviceInfo {
   return {
     platform: 'apple',
@@ -123,24 +135,26 @@ function expectAppStateFact(
 }
 
 test.each([
-  ['iOS simulator', leaves.ios, true, undefined],
+  ['iOS simulator', leaves.ios, true, undefined, true],
   [
     'iOS physical CoreDevice',
     appleDevice({ kind: 'device', iosPhysicalDeviceBackend: 'coredevice' }),
     true,
     undefined,
+    false,
   ],
   [
     'iOS physical XCTest',
     appleDevice({ kind: 'device', iosPhysicalDeviceBackend: 'xctest' }),
     false,
     'CoreDevice-backed physical iOS device',
+    false,
   ],
-  ['iPadOS simulator', leaves.ipados, true, undefined],
-  ['tvOS simulator', leaves.tvos, true, undefined],
-  ['macOS host', leaves.macos, true, undefined],
-  ['visionOS simulator', leaves.visionos, true, undefined],
-])('classifies the %s leaf explicitly', async (_name, device, available, hint) => {
+  ['iPadOS simulator', leaves.ipados, true, undefined, false],
+  ['tvOS simulator', leaves.tvos, true, undefined, false],
+  ['macOS host', leaves.macos, true, undefined, false],
+  ['visionOS simulator', leaves.visionos, true, undefined, false],
+])('classifies the %s leaf explicitly', async (_name, device, available, hint, pointInspection) => {
   const binding = await createApplePlatformRuntime(platformRuntimeHostFixture()).bind({
     device,
     intent: { kind: 'ordinary' },
@@ -153,6 +167,7 @@ test.each([
   const { facts } = binding;
   expect(facts.device.providerMode).toBe('local');
   expectAppStateFact(device, binding);
+  expectPointInspectionBinding(binding, pointInspection);
   expect(facts.operations.networkDump).toEqual({ available: true });
   expect(facts.operations.listApps.available).toBe(device.iosPhysicalDeviceBackend !== 'xctest');
   // R40/R41: touch and text ride the Apple interactor, which exists for the simulator and

@@ -244,6 +244,7 @@ struct RunnerLitPanelFact: Codable {
 
 struct Command: Codable {
   let command: CommandType
+  let inspectPoint: Bool?
   let commandId: String?
   let statusCommandId: String?
   let appBundleId: String?
@@ -511,6 +512,7 @@ struct DataPayload: Codable {
   var message: String?
   var imageBase64: String?
   var text: String?
+  var elements: [PointInspectionElementPayload]?
   var found: Bool?
   var items: [String]?
   /// Set on an alert read that is SpringBoard's `Open in “<App>”?` launch confirmation, in the
@@ -624,6 +626,17 @@ struct TextEntryVerificationTargetPayload: Codable, Equatable {
     try container.encode(packageName, forKey: .packageName)
     try container.encode(rect, forKey: .rect)
   }
+}
+
+struct PointInspectionElementPayload: Codable {
+  let text: String?
+  let label: String?
+  let identifier: String?
+  let type: String?
+  let role: String?
+  let value: String?
+  let frame: SnapshotRect
+  let hittable: Bool?
 }
 
 /// `kind` mirrors the TS `SnapshotKeyboardBandFact`: "visible" carries `frame`, "unmeasurable"

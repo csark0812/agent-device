@@ -348,6 +348,9 @@ function summarizeProviderScenarioFlagExclusions() {
       name: 'parser/client-only command flags',
       owner: 'args, CLI, debug-symbols, screenshot-diff, and batch tests',
       keys: [
+        // expo-targets fork: inspect-point coordinates, covered by capture command tests.
+        'pointX',
+        'pointY',
         'artifact',
         'dsym',
         'snapshotDiff',
