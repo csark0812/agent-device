@@ -133,6 +133,7 @@ test('CommandResultMap is seeded only from already-existing contract result type
     | 'find'
     | 'boot'
     | 'shutdown'
+    | 'pair-wearable'
     | 'viewport'
     | 'home'
     | 'back'

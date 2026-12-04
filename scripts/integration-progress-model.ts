@@ -351,6 +351,8 @@ function summarizeProviderScenarioFlagExclusions() {
         // expo-targets fork: inspect-point coordinates, covered by capture command tests.
         'pointX',
         'pointY',
+        // expo-targets fork: pair-wearable --boot, covered by daemon and platform pairing tests.
+        'boot',
         'artifact',
         'dsym',
         'snapshotDiff',

@@ -60,6 +60,7 @@ export const RUNTIME_OPERATION_NAMES = [
   'mute',
   'networkDump',
   'openApplication',
+  'pairWearable',
   'perfFrames',
   'perfMemorySample',
   'perfMemorySnapshot',

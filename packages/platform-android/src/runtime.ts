@@ -14,6 +14,8 @@ import type {
   PlatformRuntimeOperations,
   PlatformRuntimeOwner,
 } from '@agent-device/contracts/platform-runtime-operations';
+import { pairAndroidWearable } from './wearable-pairing.ts';
+import type { PairWearableInput } from '@agent-device/contracts/wearable-pairing-runtime';
 import {
   applicationLifecycleOperationFacts,
   availableApplicationLifecycleOperations,
@@ -252,6 +254,22 @@ function androidTouchFact(device: DeviceInfo) {
   return device.kind === 'simulator' ? focusKindUnavailable : available;
 }
 
+const wearablePairingKindUnavailable = unavailableFact(
+  PLATFORM_RUNTIME_REASONS.unsupportedDeviceKind.reason,
+  'Wearable pairing requires an Android phone device or emulator.',
+);
+const wearablePairingTargetUnavailable = unavailableFact(
+  PLATFORM_RUNTIME_REASONS.unsupportedPlatformLeaf.reason,
+  'Wearable pairing is supported only from a mobile Android phone target.',
+);
+
+function androidWearablePairingFact(device: DeviceInfo) {
+  if (device.target === 'tv') return wearablePairingTargetUnavailable;
+  return device.kind === 'emulator' || device.kind === 'device'
+    ? available
+    : wearablePairingKindUnavailable;
+}
+
 const clipboardShellUnavailable = unavailableFact(
   PLATFORM_RUNTIME_REASONS.ownerCapabilityMissing.reason,
   ANDROID_CLIPBOARD_SHELL_COMMAND_UNAVAILABLE_HINT,
@@ -469,6 +487,7 @@ export function createAndroidPlatformRuntime(host: PlatformRuntimeHost): Platfor
         ensureReady: available,
         bootTarget: available,
         bootTargetHeadless: device.kind === 'emulator' ? available : headlessUnavailable,
+        pairWearable: androidWearablePairingFact(device),
         listApps: available,
         ...androidLifecycleFacts(device),
         shutdownTarget: device.kind === 'emulator' ? available : shutdownKindUnavailable,
@@ -555,6 +574,8 @@ export function createAndroidPlatformRuntime(host: PlatformRuntimeHost): Platfor
               { ...input, headless: false },
               request.scope.signal,
             ),
+          pairWearable: async (input: PairWearableInput) =>
+            await pairAndroidWearable(host, request.device, input, request.scope.signal),
           ...(facts.operations.bootTargetHeadless.available
             ? {
                 bootTargetHeadless: async (input: EnsureReadyInput) =>

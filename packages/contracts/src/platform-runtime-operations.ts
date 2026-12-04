@@ -62,6 +62,7 @@ import {
 } from './platform-runtime.ts';
 import { runtimeUse } from './platform-runtime-use.ts';
 import type { AndroidToolHost } from './platform-runtime-host.ts';
+import type { WearablePairingRuntimeOperations } from './wearable-pairing-runtime.ts';
 
 export type PlatformRuntimeOperations = AccessibilityAuditRuntimeOperations &
   AppLogRuntimeOperations &
@@ -96,6 +97,7 @@ export type PlatformRuntimeOperations = AccessibilityAuditRuntimeOperations &
   TouchRuntimeOperations &
   DeviceReadinessRuntimeOperations &
   DeviceShutdownRuntimeOperations &
+  WearablePairingRuntimeOperations &
   ApplicationLifecycleRuntimeOperations;
 
 /**
@@ -108,6 +110,7 @@ export const defineUse = runtimeUse<PlatformRuntimeOperations>();
 
 export const bootTargetUse = defineUse({ required: ['bootTarget'] });
 export const ensureReadyUse = defineUse({ required: ['ensureReady'] });
+export const pairWearableUse = defineUse({ required: ['pairWearable'] });
 export const bootTargetHeadlessUse = defineUse({
   required: ['bootTargetHeadless'],
 });

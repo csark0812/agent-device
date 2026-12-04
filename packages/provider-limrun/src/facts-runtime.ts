@@ -48,6 +48,10 @@ const elementTextUnavailable = unavailableFact(
   PLATFORM_RUNTIME_REASONS.unsupportedProviderMode.reason,
   'Read element text from the captured snapshot.',
 );
+const wearablePairingUnavailable = unavailableFact(
+  PLATFORM_RUNTIME_REASONS.unsupportedProviderMode.reason,
+  'Limrun does not expose wearable pairing; use the local simulator runtime.',
+);
 const headlessUnavailable = unavailableFact(
   PLATFORM_RUNTIME_REASONS.unsupportedProviderMode.reason,
   'Headless boot is unavailable for provider-owned devices.',
@@ -270,6 +274,7 @@ export function limrunUnavailableFacts(
     perf: liveSessionUnavailable,
     readiness: liveSessionUnavailable,
     shutdown: liveSessionUnavailable,
+    wearablePairing: wearablePairingUnavailable,
     lifecycle: limrunLifecycleFacts(device, false),
   });
 }

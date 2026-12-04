@@ -14,6 +14,7 @@ import {
   ANDROID_ACTION_BUTTON_RUNTIME_CONTRACT_EVIDENCE,
   ANDROID_AUDIO_CONTRACT_EVIDENCE,
   ANDROID_AUDIT_CONTRACT_EVIDENCE,
+  ANDROID_WEARABLE_PAIRING_CONTRACT_EVIDENCE,
   ANDROID_APPLICATION_LIFECYCLE_CONTRACT_EVIDENCE,
   ANDROID_FOLD_RUNTIME_CONTRACT_EVIDENCE,
   ANDROID_HARDWARE_BUTTON_RUNTIME_CONTRACT_EVIDENCE,
@@ -210,6 +211,37 @@ const COMMAND_COVERAGE_DECLARATIONS = {
       LINUX_RUNTIME_EVIDENCE.path,
       LINUX_RUNTIME_EVIDENCE.test,
       'Linux runtime facts explicitly report boot unavailable for the desktop owner',
+    ),
+  },
+  [C.pairWearable]: {
+    androidEmulator: androidEmulator.contract(
+      ANDROID_WEARABLE_PAIRING_CONTRACT_EVIDENCE,
+      'Wear transport readiness is proved and incomplete companion setup is explicit',
+    ),
+    iosSimulator: iosSimulator.contract(
+      'packages/platform-apple/src/wearable-pairing.test.ts',
+      'pairs and activates a selected watchOS simulator',
+      'CoreSimulator pairing is selected, activated, and returned as typed evidence',
+    ),
+    macos: macos.contract(
+      'packages/daemon/src/sessions/handlers/__tests__/session-pair-wearable.test.ts',
+      'pair-wearable rejects unsupported Apple phone OS leaves',
+      'macOS pairing is refused by runtime admission',
+    ),
+    tvos: tvos.contract(
+      'packages/daemon/src/sessions/handlers/__tests__/session-pair-wearable.test.ts',
+      'pair-wearable rejects unsupported Apple phone OS leaves',
+      'tvOS cannot be selected as the phone endpoint',
+    ),
+    web: web.contract(
+      'packages/daemon/src/sessions/handlers/__tests__/session-pair-wearable.test.ts',
+      'pair-wearable rejects non-Apple phone platforms at input validation',
+      'web is rejected by the endpoint contract before device resolution',
+    ),
+    linux: linux.contract(
+      'packages/daemon/src/sessions/handlers/__tests__/session-pair-wearable.test.ts',
+      'pair-wearable rejects non-Apple phone platforms at input validation',
+      'Linux is rejected by the endpoint contract before device resolution',
     ),
   },
   [C.shutdown]: {

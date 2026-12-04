@@ -4,9 +4,9 @@ import { ownerFilesForCommand } from '@agent-device/command-registry/owner-files
 import { DEVICE_MANAGEMENT_COMMAND_OUTPUT_SCHEMAS } from './management/device.ts';
 import { COMMAND_OUTPUT_SCHEMAS } from './command-output-schemas.ts';
 
-const DEVICE_MANAGEMENT_COMMANDS = ['boot', 'shutdown'] as const;
+const DEVICE_MANAGEMENT_COMMANDS = ['boot', 'pair-wearable', 'shutdown'] as const;
 
-test('the family map declares exactly boot and shutdown', () => {
+test('the family map declares exactly boot, pair-wearable, and shutdown', () => {
   assert.deepEqual(Object.keys(DEVICE_MANAGEMENT_COMMAND_OUTPUT_SCHEMAS).sort(), [
     ...DEVICE_MANAGEMENT_COMMANDS,
   ]);

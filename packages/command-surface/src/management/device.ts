@@ -17,9 +17,16 @@ import {
   numberSchema,
   objectSchema,
   stringSchema,
+  jsonSchemaField,
+  requiredField,
 } from '../command-input.ts';
+import { AppError } from '@agent-device/kernel/errors';
+import type {
+  WearablePairingEndpoint,
+  WearableSelector,
+} from '@agent-device/contracts/wearable-pairing-runtime';
 import type { JsonSchema } from '../command-contract.ts';
-import { commonInputFromFlags, direct } from '../cli-grammar/common.ts';
+import { commonInputFromFlags, direct, request } from '../cli-grammar/common.ts';
 import type { CliReader, DaemonWriter } from '../cli-grammar/types.ts';
 import { defineCommandFacet } from '../family/types.ts';
 import { defineFieldCommandMetadata } from '../field-command-contract.ts';
@@ -76,7 +83,17 @@ export const DEVICE_MANAGEMENT_COMMAND_OUTPUT_SCHEMAS = {
     ...deviceHeaderRequired,
     'shutdown',
   ]),
-} satisfies Pick<Record<keyof CommandResultMap, JsonSchema>, 'boot' | 'shutdown'>;
+  'pair-wearable': objectSchema(
+    {
+      pairId: stringSchema('CoreSimulator pair id, or the Android phone and Wear serial pair.'),
+      phone: looseObjectSchema('Resolved phone device.'),
+      wearable: looseObjectSchema('Resolved watchOS simulator or Wear OS device.'),
+      status: enumSchema(['connected', 'paired', 'human-step-required'] as const),
+      remainingHumanStep: stringSchema('Setup a person must still finish on the devices.'),
+    },
+    ['pairId', 'phone', 'wearable', 'status'],
+  ),
+} satisfies Pick<Record<keyof CommandResultMap, JsonSchema>, 'boot' | 'shutdown' | 'pair-wearable'>;
 
 const devicesCommandMetadata = defineFieldCommandMetadata(
   'devices',
@@ -111,6 +128,88 @@ const shutdownCommandMetadata = defineFieldCommandMetadata(
   'Shutdown a selected simulator or emulator. On Limrun, delete a created instance or release an attachment. Apps and data on a deleted instance are lost. A Limrun connection without an instance fails with DEVICE_NOT_FOUND and details.reason provider_instance_unallocated and creates nothing.',
   {},
 );
+
+const pairWearableCommandMetadata = defineFieldCommandMetadata(
+  'pair-wearable',
+  'Pair an iPhone Simulator with a watchOS Simulator, or prepare Android phone and Wear OS transports and report any remaining human setup step.',
+  {
+    phone: requiredField(
+      jsonSchemaField<WearablePairingEndpoint>({
+        type: 'object',
+        description: 'Phone endpoint containing platform and deviceId.',
+        properties: {
+          platform: { type: 'string', enum: ['ios', 'android'] },
+          deviceId: { type: 'string' },
+        },
+        required: ['platform', 'deviceId'],
+        additionalProperties: false,
+      }),
+    ),
+    wearable: jsonSchemaField<WearableSelector>({
+      type: 'object',
+      description: 'Optional wearable, chosen by deviceId, name, or both.',
+      properties: {
+        deviceId: { type: 'string', pattern: '\\S' },
+        name: { type: 'string', pattern: '\\S' },
+      },
+      oneOf: [
+        { required: ['deviceId'], not: { required: ['name'] } },
+        { required: ['name'], not: { required: ['deviceId'] } },
+        { required: ['deviceId', 'name'] },
+      ],
+      additionalProperties: false,
+    }),
+    boot: requiredField(booleanField('Boot the selected wearable before pairing.')),
+  },
+);
+
+const pairWearableCliSchema = {
+  allowedFlags: ['boot'],
+  positionalArgs: ['phone-device-id', 'wearable-device-id?'],
+} as const satisfies CommandSchemaOverride;
+
+const pairWearableCliReader: CliReader = (positionals, flags) => {
+  if (flags.platform !== 'ios' && flags.platform !== 'android') {
+    throw new AppError(
+      'INVALID_ARGS',
+      'pair-wearable requires --platform ios or --platform android.',
+    );
+  }
+  const phoneId = positionals[0]?.trim();
+  if (!phoneId) {
+    throw new AppError('INVALID_ARGS', 'pair-wearable requires a phone device id.');
+  }
+  const wearableId = positionals[1]?.trim();
+  return {
+    ...commonInputFromFlags(flags),
+    phone: { platform: flags.platform, deviceId: phoneId },
+    ...(wearableId ? { wearable: { deviceId: wearableId } } : {}),
+    boot: flags.boot === true,
+  };
+};
+
+// The phone endpoint is also the request's device selector, so routing, device claims, and
+// request-scoped tool providers address the phone rather than an unselected default.
+const pairWearableDaemonWriter: DaemonWriter = (input) =>
+  request(
+    PUBLIC_COMMANDS.pairWearable,
+    [],
+    { ...input, ...phoneSelector(input.phone) },
+    {
+      phone: input.phone,
+      ...(input.wearable ? { wearable: input.wearable } : {}),
+      boot: input.boot,
+    },
+  );
+
+function phoneSelector(phone: unknown): Record<string, string> {
+  if (!phone || typeof phone !== 'object') return {};
+  const { platform, deviceId } = phone as { platform?: unknown; deviceId?: unknown };
+  if (typeof deviceId !== 'string') return {};
+  if (platform === 'ios') return { platform: 'ios', udid: deviceId };
+  if (platform === 'android') return { platform: 'android', serial: deviceId };
+  return {};
+}
 
 const bootCliSchema = {
   allowedFlags: ['headless', 'pick', 'timeoutMs'],
@@ -194,9 +293,26 @@ const shutdownCommandFacet = defineCommandFacet({
   daemonWriter: shutdownDaemonWriter,
 });
 
+const pairWearableCommandFacet = defineCommandFacet({
+  name: 'pair-wearable',
+  effect: 'write',
+  text: {
+    summary: 'Pair a phone with a watchOS or Wear OS target',
+    searchHint: 'watch companion simctl',
+    cliDetail:
+      'Usage: pair-wearable <phone-device-id> [wearable-device-id] --platform ios|android [--boot].',
+  },
+  metadata: pairWearableCommandMetadata,
+  run: (client, input) => client.devices.pairWearable(input),
+  cliSchema: pairWearableCliSchema,
+  cliReader: pairWearableCliReader,
+  daemonWriter: pairWearableDaemonWriter,
+});
+
 export const deviceManagementCommandFacets = [
   devicesCommandFacet,
   capabilitiesCommandFacet,
   bootCommandFacet,
   shutdownCommandFacet,
+  pairWearableCommandFacet,
 ] as const;

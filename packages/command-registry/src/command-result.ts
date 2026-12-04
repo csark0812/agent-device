@@ -3,7 +3,7 @@ import type {
   DiffSnapshotCommandResult,
   ViewportCommandResult,
 } from '@agent-device/contracts/capture';
-import type { PointInspectionResult } from '@agent-device/contracts/client';
+import type { PairWearableResult, PointInspectionResult } from '@agent-device/contracts/client';
 import type { PrepareCommandResult, PushCommandResult } from '@agent-device/contracts/command';
 import type {
   AppStateCommandResult,
@@ -86,6 +86,7 @@ export interface CommandResultMap {
   'lock-screen': LockScreenCommandResult;
   longpress: LongPressCommandResponseData;
   orientation: OrientationCommandResult;
+  'pair-wearable': PairWearableResult;
   prepare: PrepareCommandResult;
   press: PressCommandResponseData;
   push: PushCommandResult;

@@ -10,6 +10,7 @@ import type {
   AppOpenResult,
   CommandRequestResult,
   DeviceSelectionMetadata,
+  PairWearableResult,
   SessionCloseResult,
   SessionSaveScriptResult,
 } from '@agent-device/contracts/client';
@@ -205,6 +206,14 @@ function shutdownCliOutput(result: CommandRequestResult): CliOutput {
   return { data, text: `${status}: ${device} (${platform})` };
 }
 
+function pairWearableCliOutput(result: PairWearableResult): CliOutput {
+  const text =
+    result.status === 'human-step-required'
+      ? `Wearable transport ready; human step required: ${result.remainingHumanStep ?? 'complete device setup'}`
+      : `Wearable ${result.status}: ${result.wearable.name} with ${result.phone.name}`;
+  return { data: result as unknown as Record<string, unknown>, text };
+}
+
 export async function doctorCliOutput(
   result: CommandRequestResult,
   env: EnvMap,
@@ -251,6 +260,7 @@ function escapeDoctorCheckText<T extends Record<string, unknown>>(check: T): T {
 export const managementCliOutputFormatters = {
   boot: resultOutput(bootCliOutput),
   shutdown: resultOutput(shutdownCliOutput),
+  'pair-wearable': resultOutput((result) => pairWearableCliOutput(result as PairWearableResult)),
   devices: resultOutput(devicesCliOutput),
   capabilities: resultOutput(capabilitiesCliOutput),
   doctor: ({ result, env, progress, stderrIsTTY }) =>

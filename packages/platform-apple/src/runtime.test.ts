@@ -169,6 +169,7 @@ test.each([
   expectAppStateFact(device, binding);
   expectPointInspectionBinding(binding, pointInspection);
   expect(facts.operations.networkDump).toEqual({ available: true });
+  expect(facts.operations.pairWearable).toEqual(expectedPairWearableFact(device));
   expect(facts.operations.listApps.available).toBe(device.iosPhysicalDeviceBackend !== 'xctest');
   // R40/R41: touch and text ride the Apple interactor, which exists for the simulator and
   // physical device kinds — every leaf in this table is one of those two, so both cells are
@@ -207,6 +208,15 @@ test.each([
   expectAppleCaptureAvailability(binding);
   expectAppleSnapshotAvailability(binding, device);
 });
+
+function expectedPairWearableFact(device: DeviceInfo): unknown {
+  if (device.appleOs === 'ios' || device.appleOs === 'ipados') {
+    return device.kind === 'simulator'
+      ? { available: true }
+      : expect.objectContaining({ available: false, reason: 'unsupported-device-kind' });
+  }
+  return expect.objectContaining({ available: false, reason: 'unsupported-platform-leaf' });
+}
 
 function expectApplePerfAvailability(
   binding: DeviceBinding<PlatformRuntimeOperations>,

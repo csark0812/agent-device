@@ -79,10 +79,19 @@ import { hostMacOsAppBackend } from './os/macos/app-backend.ts';
 import { macOsNativeBackendFacts } from './os/macos/native-backend-facts.ts';
 import { applyWatchOsOperationFacts, bindWatchOsOperations } from './os/watchos/facts.ts';
 import { createAppleSnapshotRoute } from './snapshot-route.ts';
+import { pairAppleWearable } from './wearable-pairing.ts';
+import type {
+  PairWearableInput,
+  WearablePairingRuntimeOperations,
+} from '@agent-device/contracts/wearable-pairing-runtime';
 
 const owner = localRuntimeOwner('apple');
 const available = Object.freeze({ available: true } as const);
 const unavailable = unavailableFact(PLATFORM_RUNTIME_REASONS.unsupportedPlatformLeaf.reason);
+const wearableDeviceKindUnavailable = unavailableFact(
+  PLATFORM_RUNTIME_REASONS.unsupportedDeviceKind.reason,
+  'Apple wearable pairing is supported only from an iOS or iPadOS Simulator.',
+);
 const viewportUnavailable = unavailableFact(
   PLATFORM_RUNTIME_REASONS.unsupportedPlatformLeaf.reason,
   'viewport resizes web targets only (--platform web). Apple screen geometry is fixed by the selected simulator or device type — open a different simulator to test another screen size.',
@@ -240,6 +249,12 @@ export function createApplePlatformRuntime(host: PlatformRuntimeHost): PlatformR
         ensureReady: available,
         bootTarget: boot,
         bootTargetHeadless: headlessUnavailable,
+        pairWearable:
+          resolveDeviceAppleOs(device) === 'ios' || resolveDeviceAppleOs(device) === 'ipados'
+            ? device.kind === 'simulator'
+              ? available
+              : wearableDeviceKindUnavailable
+            : unavailable,
         listApps: apps,
         ...appleApplicationLifecycleFacts(device),
         shutdownTarget: shutdownFact(device),
@@ -292,8 +307,16 @@ export function createApplePlatformRuntime(host: PlatformRuntimeHost): PlatformR
             resolveInteractor: host.localInteractors.resolve,
           }),
       );
+      const wearablePairingOperations: Partial<WearablePairingRuntimeOperations> = whenAdmitted(
+        facts.operations.pairWearable,
+        () => ({
+          pairWearable: async (input: PairWearableInput) =>
+            await pairAppleWearable(host, request.device, input, request.scope.signal),
+        }),
+      );
       const operations: DeviceBinding<PlatformRuntimeOperations>['operations'] = {
         ...nativeAuditOperations,
+        ...wearablePairingOperations,
         ...appStateOperations,
         ...selectorQueryOperations,
         ...pointInspectionOperations,

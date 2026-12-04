@@ -305,6 +305,14 @@ export const MATRIX_SECTIONS: readonly MatrixSection[] = [
         link: docs('commands', 'navigation'),
       },
       {
+        id: 'pair-wearable',
+        label: 'Pair a phone with a watch or Wear OS target',
+        commands: ['pair-wearable'],
+        link: docs('commands', 'navigation'),
+        advertises: ['pairWearable'],
+        note: 'iPhone/iPad Simulator with a watchOS Simulator; Android phone with a Wear OS emulator reports the remaining companion setup step (expo-targets fork).',
+      },
+      {
         id: 'prepare-runner',
         label: 'Prepare the Apple runner',
         commands: ['prepare'],

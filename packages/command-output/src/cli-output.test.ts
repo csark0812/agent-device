@@ -66,6 +66,7 @@ const FORMATTER_COMMANDS = [
   'network',
   'open',
   'orientation',
+  'pair-wearable',
   'perf',
   'prepare',
   'press',
@@ -122,6 +123,12 @@ const RESPONSE_FIXTURES: Partial<Record<CommandName, unknown>> = {
     matchedImages: [],
   },
   devices: [],
+  'pair-wearable': {
+    pairId: 'pair-1',
+    phone: { name: 'iPhone 16' },
+    wearable: { name: 'Apple Watch' },
+    status: 'connected',
+  },
   session: { sessions: [] },
 };
 

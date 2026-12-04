@@ -42,6 +42,7 @@ const unavailableShutdownOperationFacts = Object.freeze({
 
 export const unavailableDeploymentSnapshotAndShutdownOperationFacts = Object.freeze({
   accessibilityAudit: unavailable,
+  pairWearable: unavailable,
   ...unavailableDeploymentOperationFacts,
   ...snapshotRuntimeOperationFacts({
     capture: unavailable,

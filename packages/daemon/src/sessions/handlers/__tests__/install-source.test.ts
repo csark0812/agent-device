@@ -507,6 +507,7 @@ function sourceRuntimeFacts(
       ...scrollRuntimeOperationFacts({ scroll: unavailable }),
       readTextAtPoint: unavailable,
       inspectPoint: unavailable,
+      pairWearable: unavailable,
       back: unavailable,
       setOrientation: unavailable,
       unlockOrientation: unavailable,

@@ -39,6 +39,7 @@ import {
   snapshotRuntimePlanUses,
   auditRuntimePlanUses,
   deviceBootRuntimeUses,
+  pairWearableUse,
   shutdownTargetUse,
 } from '@agent-device/contracts/platform-runtime-operations';
 import { assertRecordRuntimeExecution } from '@agent-device/contracts/record-runtime-execution';
@@ -394,6 +395,26 @@ export const RAW_COMMAND_DESCRIPTORS = [
     // (#2325). A first boot can outlast the fixed 90s envelope (#3004).
     timeoutPolicy: { ...DEFAULT_TIMEOUT_POLICY, budget: { source: 'flag', envelope: 'margin' } },
     batchable: true,
+    compositeResource: 'none',
+  },
+  {
+    name: 'pair-wearable',
+    deviceClaimPolicy: 'transient-exclusive',
+    ...(ownerFilesEnabled
+      ? { ownerFiles: ['packages/command-surface/src/management/device.ts'] as const }
+      : {}),
+    catalog: { group: 'public', key: 'pairWearable' },
+    frameworkTier: 'extended',
+    recordsSessionAction: false,
+    daemon: {
+      route: 'session',
+      refFrameEffect: 'may-invalidate',
+      sessionKind: 'state',
+      preferExplicitDeviceOverExistingSession: true,
+    },
+    platformExecution: { kind: 'device-runtime', use: pairWearableUse },
+    timeoutPolicy: DEFAULT_TIMEOUT_POLICY,
+    batchable: false,
     compositeResource: 'none',
   },
   {

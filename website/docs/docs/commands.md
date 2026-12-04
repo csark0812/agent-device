@@ -102,6 +102,24 @@ Exact behavior: `agent-device help shutdown`.
 
 <!-- /generated -->
 
+<!-- generated:command pair-wearable -->
+
+Pair a phone with a watchOS or Wear OS target.
+
+```bash
+agent-device pair-wearable <phone-device-id> [wearable-device-id] [--boot]
+```
+
+| Option | What it does |
+| --- | --- |
+| `--boot` | Pair wearable: boot the selected watch or Wear emulator first |
+
+Supported targets: [Pair a phone with a watch or Wear OS target](/docs/capabilities#apps-and-devices).
+
+Exact behavior: `agent-device help pair-wearable`.
+
+<!-- /generated -->
+
 - `open` boots the device when needed, so you mainly need `boot` when you want a device ready without an app.
 - When several shut-down devices match equally, `boot` fails with `AMBIGUOUS_MATCH`. Add `--pick newest` to choose one; it never picks between booted or provider devices.
 - `shutdown` refuses a device that an active session uses. End that session with `close --shutdown` first. On [Limrun](/docs/limrun#create-and-delete-an-instance), `shutdown` deletes an instance that agent-device created, or releases an attachment to an existing one.

@@ -12,6 +12,7 @@ import { handleSessionInventoryCommands } from '../session-lifecycle/internal/in
 import { handleSessionOpenCommands } from '../session-lifecycle/internal/session-open.ts';
 import { handleBootCommand } from './session-boot.ts';
 import { handleShutdownCommand } from './session-shutdown.ts';
+import { handlePairWearableCommand } from './session-pair-wearable.ts';
 import { handleAppStateCommand } from './session-appstate.ts';
 import { handleSessionObservabilityCommands } from '../session-observability/internal/session-observability.ts';
 import { handleReplayCommand, handleReplayTestCommand } from './session-replay-command.ts';
@@ -128,6 +129,7 @@ const SESSION_COMMAND_HANDLER_IMPLS = {
     }),
   boot: handleBootCommand,
   shutdown: handleShutdownCommand,
+  'pair-wearable': handlePairWearableCommand,
   appstate: handleAppStateCommand,
   session_save_script: async ({ req, sessionName, sessionStore }) =>
     handleSessionScriptPublication({ req, sessionName, sessionStore }),

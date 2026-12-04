@@ -153,6 +153,7 @@ export type CliFlags = CloudProviderProfileFields &
     surface?: SessionSurface;
     headless?: boolean;
     pick?: BootPickPolicy;
+    boot?: boolean;
     restart?: boolean;
     noRecord?: boolean;
     /**

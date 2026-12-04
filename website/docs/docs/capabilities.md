@@ -148,6 +148,7 @@ What a **Yes** does not claim:
 | [App switcher](/docs/commands#navigation) | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Get the device ready and boot simulators and emulators](/docs/commands#navigation) | Yes | Yes | Yes | Yes | No | No |
 | [Shut down a simulator or emulator](/docs/commands#navigation) | Yes | No | Yes | No | No | No |
+| [Pair a phone with a watch or Wear OS target](/docs/commands#navigation) | Yes | No | Yes | Yes | No | No |
 | [Prepare the Apple runner](/docs/commands#prepare-apple-runner) | Yes | Yes | No | No | No | No |
 
 ### Apps and devices: TV targets
@@ -163,6 +164,7 @@ What a **Yes** does not claim:
 | [App switcher](/docs/commands#navigation) | Yes | Yes | Yes | Yes | No |
 | [Get the device ready and boot simulators and emulators](/docs/commands#navigation) | Yes | Yes | Yes | Yes | No |
 | [Shut down a simulator or emulator](/docs/commands#navigation) | Yes | No | Yes | No | No |
+| [Pair a phone with a watch or Wear OS target](/docs/commands#navigation) | No | No | No | No | No |
 | [Prepare the Apple runner](/docs/commands#prepare-apple-runner) | No | No | Yes | Yes | No |
 
 ### Apps and devices: desktop and web targets
@@ -178,6 +180,7 @@ What a **Yes** does not claim:
 | [App switcher](/docs/commands#navigation) | No | No | No | No |
 | [Get the device ready and boot simulators and emulators](/docs/commands#navigation) | No | No | No | No |
 | [Shut down a simulator or emulator](/docs/commands#navigation) | No | No | No | No |
+| [Pair a phone with a watch or Wear OS target](/docs/commands#navigation) | No | No | No | No |
 | [Prepare the Apple runner](/docs/commands#prepare-apple-runner) | Yes | Yes | No | No |
 
 ### Apps and devices: hosted provider sessions
@@ -193,12 +196,14 @@ What a **Yes** does not claim:
 | [App switcher](/docs/commands#navigation) | Yes | Yes | Yes | Yes | Yes | Yes | No | No |
 | [Get the device ready and boot simulators and emulators](/docs/commands#navigation) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | [Shut down a simulator or emulator](/docs/commands#navigation) | No | No | No | No | Deletes a created instance; detaches from an existing instance | Deletes a created instance; detaches from an existing instance | No | No |
+| [Pair a phone with a watch or Wear OS target](/docs/commands#navigation) | No | No | No | No | No | No | No | No |
 | [Prepare the Apple runner](/docs/commands#prepare-apple-runner) | No | No | No | No | Yes | No | No | No |
 
 What a **Yes** does not claim:
 
 - **Foreground app state**: On iOS and macOS a bound session that owns an app identity or surface answers this from its own state, even where the sessionless probe cannot see a foreground app.
 - **Get the device ready and boot simulators and emulators**: On a simulator or emulator this starts the machine. On a physical or hosted device it waits for the device that is already provisioned to answer rather than starting one.
+- **Pair a phone with a watch or Wear OS target**: iPhone/iPad Simulator with a watchOS Simulator; Android phone with a Wear OS emulator reports the remaining companion setup step (expo-targets fork).
 
 ## Evidence and diagnostics
 

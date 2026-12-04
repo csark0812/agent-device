@@ -84,6 +84,10 @@ const shutdownUnavailable = unavailableFact(
   PLATFORM_RUNTIME_REASONS.unsupportedProviderMode.reason,
   'Revyl owns the target lifecycle for provider-owned devices.',
 );
+const wearablePairingUnavailable = unavailableFact(
+  PLATFORM_RUNTIME_REASONS.unsupportedProviderMode.reason,
+  'Revyl does not expose wearable pairing; use the local simulator runtime.',
+);
 const runtimeHintsUnavailable = unavailableFact(
   PLATFORM_RUNTIME_REASONS.unsupportedProviderMode.reason,
   'Runtime hints are not applied to provider-owned devices.',
@@ -199,6 +203,7 @@ export function revylFacts(device: DeviceInfo): RuntimeFacts<PlatformRuntimeOper
       bootTarget: available,
       bootTargetHeadless: headlessUnavailable,
       shutdownTarget: shutdownUnavailable,
+      pairWearable: wearablePairingUnavailable,
       ...revylLifecycleFacts(device, true),
     },
   });

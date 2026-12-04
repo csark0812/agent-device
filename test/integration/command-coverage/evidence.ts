@@ -31,6 +31,12 @@ export const ANDROID_AUDIT_CONTRACT_EVIDENCE: AndroidContractEvidence =
     [C.audit],
     'Provider-backed integration Android audit converts captured pixels to dp before judging target size',
   );
+export const ANDROID_WEARABLE_PAIRING_CONTRACT_EVIDENCE: AndroidContractEvidence =
+  defineAndroidContractEvidence(
+    'packages/platform-android/src/wearable-pairing.test.ts',
+    [C.pairWearable],
+    'reports a human step after proving the Wear identity and ADB transport',
+  );
 export const ANDROID_INSTALL_SOURCE_CONTRACT_EVIDENCE: AndroidContractEvidence =
   defineAndroidContractEvidence(
     'src/__tests__/install-source.test.ts',

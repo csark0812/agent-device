@@ -114,6 +114,7 @@ const EXPECTED_CELLS = {
   setViewport: 'mode',
   shake: 'mode',
   shutdownTarget: 'mode',
+  pairWearable: 'mode',
   sleep: 'mode',
   tapElementSelector: 'mode',
   tapRef: 'mode',
