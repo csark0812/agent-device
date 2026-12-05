@@ -786,6 +786,8 @@ extension RunnerTests {
     return (text, elements, true)
   }
 
+#endif
+
   func pointReadableText(
     type: String,
     label: String?,
@@ -797,7 +799,6 @@ extension RunnerTests {
     }
     return label ?? value ?? identifier
   }
-#endif
 
   private func readableText(for element: XCUIElement) -> String? {
     let label = element.label.trimmingCharacters(in: .whitespacesAndNewlines)
